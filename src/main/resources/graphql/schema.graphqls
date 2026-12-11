@@ -1,0 +1,28 @@
+type Query {
+    "All accounts"
+    accounts: [Account!]!
+    "A single account by its account number"
+    account(accountNumber: String!): Account
+    "All payments"
+    payments: [Payment!]!
+}
+
+type Account {
+    id: ID!
+    accountNumber: String!
+    ownerName: String!
+    currency: String!
+    balance: Float!
+    createdAt: String!
+}
+
+type Payment {
+    id: ID!
+    fromAccount: String!
+    toAccount: String!
+    amount: Float!
+    currency: String!
+    reference: String
+    status: String!
+    createdAt: String!
+}

@@ -1,0 +1,56 @@
+spring:
+  application:
+    name: digital-banking-service
+  # Default profile uses an in-memory H2 database so the service runs with no setup.
+  datasource:
+    url: jdbc:h2:mem:bankingdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    properties:
+      hibernate:
+        format_sql: false
+  h2:
+    console:
+      enabled: true
+  graphql:
+    graphiql:
+      enabled: true
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+security:
+  jwt:
+    # Base64-encoded HMAC secret. Override with the SECURITY_JWT_SECRET env var in real deployments.
+    secret: ${SECURITY_JWT_SECRET:c25laGEtZGlnaXRhbC1iYW5raW5nLWRlbW8tc2lnbmluZy1rZXktMDEyMzQ1Njc4OQ==}
+    expiration-minutes: 60
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+---
+# Production profile: Microsoft SQL Server (MSSQL). Activate with --spring.profiles.active=prod
+spring:
+  config:
+    activate:
+      on-profile: prod
+  datasource:
+    url: ${DB_URL:jdbc:sqlserver://localhost:1433;databaseName=banking;encrypt=true;trustServerCertificate=true}
+    driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
+    username: ${DB_USERNAME:sa}
+    password: ${DB_PASSWORD:}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    database-platform: org.hibernate.dialect.SQLServerDialect
+  h2:
+    console:
+      enabled: false
